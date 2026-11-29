@@ -15,8 +15,11 @@ using System.Threading.RateLimiting;
 var builder = WebApplication.CreateBuilder(args);
 
 // 1. Database Configuration
+var rawConnStr = builder.Configuration.GetConnectionString("DefaultConnection");
+var formattedConnStr = FormatPostgresConnectionString(rawConnStr);
+
 builder.Services.AddDbContext<AddisDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseNpgsql(formattedConnStr));
 
 // 2. Health Checks Configuration (Liveness & Readiness)
 builder.Services.AddHealthChecks()
@@ -196,5 +199,26 @@ if (Directory.Exists(clientDistPath))
 }
 
 builderApp.Run();
+
+static string? FormatPostgresConnectionString(string? connStr)
+{
+    if (string.IsNullOrWhiteSpace(connStr)) return connStr;
+
+    if (connStr.StartsWith("postgres://", StringComparison.OrdinalIgnoreCase) ||
+        connStr.StartsWith("postgresql://", StringComparison.OrdinalIgnoreCase))
+    {
+        var uri = new Uri(connStr);
+        var userInfo = uri.UserInfo.Split(':', 2);
+        var username = userInfo[0];
+        var password = userInfo.Length > 1 ? userInfo[1] : "";
+        var host = uri.Host;
+        var port = uri.Port > 0 ? uri.Port : 5432;
+        var database = uri.AbsolutePath.TrimStart('/');
+
+        return $"Host={host};Port={port};Database={database};Username={username};Password={password};SSL Mode=Prefer;Trust Server Certificate=true";
+    }
+
+    return connStr;
+}
 
 public partial class Program { }
