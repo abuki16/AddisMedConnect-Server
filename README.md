@@ -1,7 +1,6 @@
 # AddisMedConnect API
 
-[![Live API](https://img.shields.io/badge/Live_API-onrender.com-007c75?style=flat-square)](https://addismedconnect-server.onrender.com)
-[![API Docs](https://img.shields.io/badge/API_Docs-Scalar-black?style=flat-square)](https://addismedconnect-server.onrender.com/scalar/v1)
+[![Client App](https://img.shields.io/badge/Client_App-addismedconnect.netlify.app-007c75?style=flat-square)](https://addismedconnect.netlify.app)
 [![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?style=flat-square&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-316192?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![EF Core](https://img.shields.io/badge/EF_Core-10.0-512BD4?style=flat-square&logo=nuget&logoColor=white)](https://learn.microsoft.com/ef/core/)
@@ -12,11 +11,11 @@ The core backend service powering the Addis Ababa Metropolitan Emergency Healthc
 
 ---
 
-## Live Endpoints
+## Ecosystem Overview
 
-- **Production API Root**: [https://addismedconnect-server.onrender.com](https://addismedconnect-server.onrender.com)
-- **Interactive Scalar OpenAPI Docs**: [https://addismedconnect-server.onrender.com/scalar/v1](https://addismedconnect-server.onrender.com/scalar/v1)
-- **Production Client App**: [https://addismedconnect.netlify.app](https://addismedconnect.netlify.app)
+- **Connected Client**: [AddisMedConnect Web Application](https://addismedconnect.netlify.app)
+- **Backend Architecture**: ASP.NET Core 10 Web API running on Docker Linux container infrastructure
+- **Database Engine**: PostgreSQL 16 managed database with automated schema provisioning
 
 ---
 
@@ -57,7 +56,7 @@ AddisMedConnect/
   - **Account Lockout**: Progressive account lockout with exponential retry windows (`423 Locked`) upon repeated failed attempts.
 
 ### 4. Interactive OpenAPI / Scalar Documentation
-- Fully integrated with **Scalar** OpenAPI interface, accessible directly at `/scalar/v1` in both local development and live production environments.
+- Fully integrated with **Scalar** OpenAPI interface, accessible locally at `/scalar/v1` during development.
 
 ---
 
