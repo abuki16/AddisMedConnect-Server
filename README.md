@@ -2,7 +2,7 @@
 
 [![Client App](https://img.shields.io/badge/Client_App-addismedconnect.netlify.app-007c75?style=flat-square)](https://addismedconnect.netlify.app)
 [![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?style=flat-square&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-316192?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-316192?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![EF Core](https://img.shields.io/badge/EF_Core-10.0-512BD4?style=flat-square&logo=nuget&logoColor=white)](https://learn.microsoft.com/ef/core/)
 [![SignalR](https://img.shields.io/badge/SignalR-WebSockets-007c75?style=flat-square)](https://dotnet.microsoft.com/apps/aspnet/signalr)
 [![Docker](https://img.shields.io/badge/Container-Docker-2496ED?style=flat-square&logo=docker&logoColor=white)](https://www.docker.com/)
@@ -15,7 +15,7 @@ The core backend service powering the Addis Ababa Metropolitan Emergency Healthc
 
 - **Connected Client**: [AddisMedConnect Web Application](https://addismedconnect.netlify.app)
 - **Backend Architecture**: ASP.NET Core 10 Web API running on Docker Linux container infrastructure
-- **Database Engine**: PostgreSQL 16 managed database with automated schema provisioning
+- **Database Engine**: PostgreSQL 18 managed database with automated schema provisioning
 
 ---
 
