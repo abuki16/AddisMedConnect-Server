@@ -61,6 +61,26 @@ public class AuthController : ControllerBase
         ambulanceId = User.FindFirstValue("ambulance_id")
     });
 
+    [HttpPost("change-password")]
+    [Authorize]
+    [EndpointSummary("Update the password of the currently authenticated user")]
+    public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordDto dto)
+    {
+        var currentUserIdStr = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (!Guid.TryParse(currentUserIdStr, out var currentUserId))
+        {
+            return Unauthorized(new { message = "Invalid authentication claims." });
+        }
+
+        var (success, errorMessage) = await _authService.ChangePasswordAsync(currentUserId, dto);
+        if (!success)
+        {
+            return BadRequest(new { message = errorMessage });
+        }
+
+        return Ok(new { message = "Password updated successfully." });
+    }
+
     [HttpGet("test")]
     [Authorize]
     [EndpointSummary("Verify that the provided authentication token is active and valid")]

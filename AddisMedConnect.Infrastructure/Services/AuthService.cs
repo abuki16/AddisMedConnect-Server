@@ -361,6 +361,41 @@ public class AuthService : IAuthService
         return ToDto(user);
     }
 
+    public async Task<(bool Success, string? ErrorMessage)> ChangePasswordAsync(Guid userId, ChangePasswordDto dto)
+    {
+        var user = await _context.Users.FindAsync(userId);
+        if (user is null)
+            return (false, "User account not found.");
+
+        var hasher = new PasswordHasher<User>();
+        var currentPwd = dto.CurrentPassword ?? string.Empty;
+        var verificationResult = hasher.VerifyHashedPassword(user, user.PasswordHash, currentPwd);
+        if (verificationResult == PasswordVerificationResult.Failed)
+        {
+            var trimmedCurrent = currentPwd.Trim();
+            if (user.PasswordHash != currentPwd && user.PasswordHash != trimmedCurrent)
+            {
+                return (false, "Current password is incorrect.");
+            }
+        }
+
+        if (string.IsNullOrWhiteSpace(dto.NewPassword))
+            return (false, "New password cannot be empty.");
+
+        if (dto.NewPassword != dto.ConfirmPassword)
+            return (false, "New password and confirmation do not match.");
+
+        if (dto.CurrentPassword == dto.NewPassword)
+            return (false, "New password cannot be the same as your current password.");
+
+        if (!IsStrongPassword(dto.NewPassword))
+            return (false, PasswordRequirementMessage);
+
+        user.PasswordHash = hasher.HashPassword(user, dto.NewPassword);
+        await _context.SaveChangesAsync();
+        return (true, null);
+    }
+
     private static UserManagementDto ToDto(User u) => new(
         u.Id,
         $"{u.FirstName} {u.LastName}".Trim(),

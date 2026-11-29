@@ -13,6 +13,7 @@ public class AddisDbContext : DbContext
     public DbSet<Ambulance> Ambulances => Set<Ambulance>();
     public DbSet<AmbulanceLocation> AmbulanceLocations => Set<AmbulanceLocation>();
     public DbSet<EmergencyCase> EmergencyCases => Set<EmergencyCase>();
+    public DbSet<SupportRequest> SupportRequests => Set<SupportRequest>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

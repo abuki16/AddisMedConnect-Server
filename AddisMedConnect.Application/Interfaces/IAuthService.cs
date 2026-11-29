@@ -10,4 +10,6 @@ public interface IAuthService
     Task<(bool Success, string? ErrorMessage, bool NotFound, UserManagementDto? User)> UpdateUserAsync(Guid id, UpdateUserDto dto);
     Task<(bool Success, string? ErrorMessage, bool NotFound)> DeleteUserAsync(Guid id, Guid currentUserId);
     Task<UserManagementDto?> UnlockUserAsync(Guid id);
+    Task<(bool Success, string? ErrorMessage)> ChangePasswordAsync(Guid userId, ChangePasswordDto dto);
 }
+
