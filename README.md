@@ -45,17 +45,9 @@ AddisMedConnect/
 
 ---
 
-## 🔑 Pre-Seeded Institutional Demo Accounts
+## 🔒 Access & Security Policy
 
-On initial startup, `DbInitializer` automatically runs EF Core migrations and seeds referral hospitals (Tikur Anbessa, St. Paul's, AaBET, Zewditu, Yekatit 12, etc.) and operational accounts:
-
-| Role | Email / ID | Password | Access Scope |
-| :--- | :--- | :--- | :--- |
-| **907 Dispatcher** | `dispatcher@addismedconnect.et` | `ChangeMe123!` | Incident intake & bed reservations |
-| **Triage Nurse** | `triage@addismedconnect.et` | `ChangeMe123!` | Clinical intake & bed assignments |
-| **Ambulance Driver** | `driver@addismedconnect.et` | `ChangeMe123!` | Fleet GPS coordinate updates |
-| **Discharge Clerk** | `discharge@addismedconnect.et` | `ChangeMe123!` | Bed discharge & sanitization turnover |
-| **System Admin** | `admin@addismedconnect.et` | `ChangeMe123!` | Full governance & support ticket queue |
+AddisMedConnect enforces institutional role-based access control. Accounts are provisioned by authorized facility administrators. System initialization seeds default clinical and operational roles securely without exposing credentials in public repositories.
 
 ---
 
