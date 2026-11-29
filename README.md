@@ -60,20 +60,6 @@ AddisMedConnect/
 
 ---
 
-## REST Endpoints Overview
-
-| Controller | Route Base | Description |
-| :--- | :--- | :--- |
-| `AuthController` | `/api/auth` | JWT issuance, credential authentication, account lock verification |
-| `EmergencyCasesController` | `/api/emergencycases` | 907 call registration, triage evaluation, case lifecycle updates |
-| `HospitalsController` | `/api/hospitals` | Facility metadata, ward capacities, nearest hospital calculations |
-| `BedsController` | `/api/beds` | Real-time bed reservation, admission, and maintenance handoff |
-| `AmbulancesController` | `/api/ambulances` | Fleet positioning, assignment, and dispatch telemetry |
-| `AdminController` | `/api/admin` | System-wide governance for hospitals, beds, ambulances, and users |
-| `SupportController` | `/api/support` | Staff issue reporting and operational ticket management |
-
----
-
 ## Local Development Setup
 
 ### Prerequisites
